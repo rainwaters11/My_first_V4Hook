@@ -16,3 +16,11 @@ docs/
 
 # Node modules
 node_modules/
+
+# Forge snapshots / coverage
+.forge-snapshots/
+coverage/
+lcov.info
+
+# Misc
+*.log

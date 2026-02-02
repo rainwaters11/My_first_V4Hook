@@ -1,12 +1,13 @@
-# Uniswap v4 Hook Template
+# My_first_V4Hook
 
-**A template for writing Uniswap v4 Hooks 🦄**
+Personal Uniswap v4 hook project based on the upstream template.
 
 ### Get Started
 
-This template provides a starting point for writing Uniswap v4 Hooks, including a simple example and preconfigured test environment. Start by creating a new repository using the "Use this template" button at the top right of this page. Alternatively you can also click this link:
+This repo includes the template example ([Counter.sol](src/Counter.sol)) plus additional contracts/tests:
 
-[![Use this Template](https://img.shields.io/badge/Use%20this%20Template-101010?style=for-the-badge&logo=github)](https://github.com/uniswapfoundation/v4-template/generate)
+1. [PriceLoggerHook.sol](src/PriceLoggerHook.sol) emits a log on swaps
+2. [PoolStateReader.sol](src/PoolStateReader.sol) reads pool state in tests/scripts
 
 1. The example hook [Counter.sol](src/Counter.sol) demonstrates the `beforeSwap()` and `afterSwap()` hooks
 2. The test template [Counter.t.sol](test/Counter.t.sol) preconfigures the v4 pool manager, test tokens, and test liquidity.
@@ -32,7 +33,22 @@ This template is designed to work with Foundry (stable). If you are using Foundr
 foundryup
 ```
 
-To set up the project, run the following commands in your terminal to install dependencies and run the tests:
+To set up the project, clone with submodules and run tests:
+
+```bash
+git clone --recurse-submodules https://github.com/rainwaters11/My_first_V4Hook.git
+cd My_first_V4Hook
+forge test
+```
+
+Alternatively (if you already cloned without submodules):
+
+```bash
+git submodule update --init --recursive
+forge test
+```
+
+If you’re setting up from scratch (after pulling changes), you can also run:
 
 ```
 forge install
